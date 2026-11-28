@@ -1,0 +1,133 @@
+/* Shared styles for projects.html and contact.html
+   Matches the homepage: near-black background, Gambarino headings,
+   Inter body text, yellow accent. */
+:root{
+  --bg:#030303;
+  --panel:#0b0b0b;
+  --line:#232323;
+  --text:#ffffff;
+  --muted:#808080;
+  --accent:#ffc71f;
+  --btn:#202020;
+  --serif:"Gambarino","Times New Roman",serif;
+  --sans:"Inter",system-ui,sans-serif;
+  --mono:"Geist Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-optical-sizing:auto;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.02;letter-spacing:-.04em}
+
+/* film grain, like the homepage */
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.06;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* ---------- header + menu ---------- */
+.top{position:fixed;top:0;left:0;right:0;z-index:50;height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;background:rgba(8,8,8,.9);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.logo{font-family:var(--serif);font-size:32px;letter-spacing:-.03em;line-height:1}
+.menu-btn{display:flex;align-items:center;gap:16px;background:none;border:0;cursor:pointer;font-family:var(--mono);font-weight:500;font-size:13px;letter-spacing:.04em;text-transform:uppercase;min-height:44px}
+.bars{display:grid;gap:7px;width:24px}
+.bars i{display:block;height:1.5px;background:currentColor;transition:transform .4s ease}
+.menu-open .bars i:first-child{transform:translateY(4.25px) rotate(45deg)}
+.menu-open .bars i:last-child{transform:translateY(-4.25px) rotate(-45deg)}
+.menu{position:fixed;inset:68px 0 0 0;z-index:49;background:var(--bg);display:flex;flex-direction:column;justify-content:center;padding:0 6vw;
+  clip-path:inset(0 0 100% 0);transition:clip-path .7s cubic-bezier(.7,0,.2,1)}
+.menu-open .menu{clip-path:inset(0 0 0 0)}
+.menu a{font-family:var(--serif);font-size:clamp(52px,9vw,120px);line-height:1.02;letter-spacing:-.04em;color:var(--muted);transition:color .25s;width:max-content}
+.menu a:hover,.menu a[aria-current]{color:var(--text)}
+.menu-open{overflow:hidden}
+
+/* ---------- page heading ---------- */
+.page-head{padding:150px 24px 60px;max-width:1240px;margin:0 auto}
+.page-head h1{font-size:clamp(64px,9vw,110px)}
+.page-head p{color:var(--muted);max-width:520px;margin-top:20px;font-size:17px}
+
+/* ---------- projects grid ---------- */
+.grid{max-width:1240px;margin:0 auto;padding:0 24px 140px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:64px 28px}
+.card .img{overflow:hidden;border-radius:4px;background:#111}
+.card img{width:100%;aspect-ratio:302/522;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.card:hover img{transform:scale(1.05)}
+.card h3{font-size:28px;letter-spacing:-.03em;margin-top:20px}
+.card span{display:block;color:var(--muted);font-size:14px;margin-top:6px}
+
+/* ---------- contact ---------- */
+.contact{display:grid;grid-template-columns:minmax(0,45%) minmax(0,55%);padding-top:68px;min-height:100vh}
+.studio{position:relative;overflow:hidden;padding:72px 24px 72px 92px;background:#0a0606}
+.studio::before{content:"";position:absolute;inset:0;background:url("../Musera%20-%20Framer%20Artist%20Template_files/bKefAbCiZ549F9TUPevzY61ugI.png") center/cover no-repeat;transform:rotate(90deg) scale(2.4);opacity:.55}
+.studio::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,3,3,.1) 0%,rgba(3,3,3,.55) 45%,rgba(3,3,3,.85) 100%)}
+.studio>*{position:relative;z-index:1}
+.studio h4{font-weight:400;font-size:20px;margin-bottom:14px}
+.studio p{font-size:18px;line-height:1.45;margin-bottom:46px}
+.form-side{padding:72px 48px 70px 70px}
+.form-side h1{font-size:clamp(64px,8vw,104px)}
+.form-side .intro{color:var(--muted);font-size:17px;max-width:540px;margin:24px 0 70px}
+form{display:grid;gap:44px}
+.field label{display:block;font-size:18px;margin-bottom:12px}
+.field input,.field select,.field textarea{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);padding:10px 12px 18px;font-size:18px;color:var(--text);outline:none;border-radius:0;transition:border-color .2s}
+.field input::placeholder,.field textarea::placeholder{color:#7a7a7a}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--accent)}
+.field select{appearance:none;-webkit-appearance:none;cursor:pointer;color:#7a7a7a;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%23ffffff' stroke-width='1.5'%3E%3Cpath d='M3 5l4 4 4-4'/%3E%3C/svg%3E") right 12px center no-repeat}
+.field select.chosen{color:var(--text)}
+.field select option{background:#111;color:#fff}
+.field textarea{min-height:120px;resize:vertical}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.submit{height:50px;border:0;background:var(--btn);color:#fff;font-size:20px;cursor:pointer;transition:background .3s,color .3s}
+.submit:hover{background:#fff;color:#030303}
+.submit:disabled{opacity:.6;cursor:wait}
+.form-msg{font-size:16px;color:var(--muted);min-height:1.5em;margin-top:-24px}
+.form-msg.ok{color:var(--accent)}
+.hp{position:absolute;left:-9999px}
+
+/* ---------- FAQ ---------- */
+.faq{max-width:930px;margin:0 auto;padding:110px 24px 150px}
+.faq h2{text-align:center;font-size:clamp(56px,7vw,84px);margin-bottom:56px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:28px 18px 28px 28px;font-size:21px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:focus-visible{outline:1px solid var(--accent);outline-offset:-1px}
+.plus{position:relative;width:20px;height:20px;flex:none}
+.plus::before,.plus::after{content:"";position:absolute;left:50%;top:50%;width:18px;height:2px;background:var(--accent);transform:translate(-50%,-50%);transition:transform .35s ease}
+.plus::after{transform:translate(-50%,-50%) rotate(90deg)}
+.faq details[open] .plus::after{transform:translate(-50%,-50%) rotate(0)}
+.faq .answer{padding:0 60px 30px 28px;color:var(--muted);font-size:17px;max-width:760px}
+
+/* ---------- footer ---------- */
+.foot{max-width:1240px;margin:0 auto;padding:0 24px}
+.cta{display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap;padding:20px 0 80px}
+.cta h3{font-size:clamp(30px,3.4vw,40px)}
+.btn{display:inline-block;background:var(--btn);padding:18px 26px;font-size:20px;transition:background .3s,color .3s}
+.btn:hover{background:#fff;color:#030303}
+.foot-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px;padding-bottom:60px}
+.foot-cols h5{font-weight:400;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.02em;margin-bottom:10px}
+.foot-cols ul{list-style:none}
+.foot-cols li{margin-top:6px}
+.foot-cols a:hover{color:var(--accent)}
+.banner{width:100%;height:clamp(140px,20vw,280px);object-fit:cover;object-position:center 40%}
+
+/* ---------- reveal ---------- */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s ease}
+.rv.in{opacity:1;transform:none}
+
+/* ---------- responsive ---------- */
+@media (max-width:1000px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .contact{grid-template-columns:1fr}
+  .studio{padding:56px 24px;min-height:auto}
+  .form-side{padding:56px 24px 60px}
+}
+@media (max-width:600px){
+  .grid{grid-template-columns:1fr;gap:48px}
+  .row2{grid-template-columns:1fr;gap:44px}
+  .foot-cols{grid-template-columns:1fr 1fr}
+  .faq summary{padding:22px 4px;font-size:18px}
+  .faq .answer{padding:0 30px 24px 4px}
+  .top{padding:0 16px}
+}
+@media (prefers-reduced-motion:reduce){
+  .rv{opacity:1;transform:none;transition:none}
+  .card img,.menu{transition:none}
+}

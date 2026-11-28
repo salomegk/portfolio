@@ -95,19 +95,6 @@ form{display:grid;gap:44px}
 .faq details[open] .plus::after{transform:translate(-50%,-50%) rotate(0)}
 .faq .answer{padding:0 60px 30px 28px;color:var(--muted);font-size:17px;max-width:760px}
 
-/* ---------- footer ---------- */
-.foot{max-width:1240px;margin:0 auto;padding:0 24px}
-.cta{display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap;padding:20px 0 80px}
-.cta h3{font-size:clamp(30px,3.4vw,40px)}
-.btn{display:inline-block;background:var(--btn);padding:18px 26px;font-size:20px;transition:background .3s,color .3s}
-.btn:hover{background:#fff;color:#030303}
-.foot-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px;padding-bottom:60px}
-.foot-cols h5{font-weight:400;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.02em;margin-bottom:10px}
-.foot-cols ul{list-style:none}
-.foot-cols li{margin-top:6px}
-.foot-cols a:hover{color:var(--accent)}
-.banner{width:100%;height:clamp(140px,20vw,280px);object-fit:cover;object-position:center 40%}
-
 /* ---------- reveal ---------- */
 .rv{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s ease}
 .rv.in{opacity:1;transform:none}
@@ -122,7 +109,6 @@ form{display:grid;gap:44px}
 @media (max-width:600px){
   .grid{grid-template-columns:1fr;gap:48px}
   .row2{grid-template-columns:1fr;gap:44px}
-  .foot-cols{grid-template-columns:1fr 1fr}
   .faq summary{padding:22px 4px;font-size:18px}
   .faq .answer{padding:0 30px 24px 4px}
   .top{padding:0 16px}

@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Musera — Independent Artist</title>
+<meta name="description" content="Independent artist creating thoughtful, expressive works that explore colour, texture, and the beauty of everyday life.">
+
+<!-- Fonts: Gambarino (Fontshare), Inter + Geist Mono (Google Fonts) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=gambarino@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
+
+<style>
+/* =========================================================
+   EDIT HERE: colours & fonts
+   ========================================================= */
+:root{
+  --bg:#030303;
+  --surface:#0d0d0d;
+  --line:#202020;
+  --text:#ffffff;
+  --muted:#808080;
+  --accent:#ffc71f;
+  --serif:"Gambarino", "Times New Roman", serif;
+  --sans:"Inter", system-ui, sans-serif;
+  --mono:"Geist Mono", ui-monospace, monospace;
+  --max:1200px;
+}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+.serif{font-family:var(--serif);font-weight:400}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.05}
+h1{font-size:clamp(44px,6vw,64px);letter-spacing:-.04em}
+h2{font-size:clamp(36px,4.5vw,48px);letter-spacing:-.04em}
+h3{font-size:clamp(28px,3vw,36px);letter-spacing:-.04em}
+.muted{color:var(--muted)}
+.mono{font-family:var(--mono);font-weight:500;text-transform:uppercase;letter-spacing:.02em;font-size:12px}
+
+/* grain overlay */
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.07;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* ---------- reveal on scroll ---------- */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .9s ease,transform .9s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:20px 24px;mix-blend-mode:difference}
+.logo{font-family:var(--serif);font-size:26px;letter-spacing:-.02em}
+.menu-btn{background:none;border:0;color:var(--text);cursor:pointer;font:inherit}
+.overlay{position:fixed;inset:0;z-index:60;background:rgba(3,3,3,.97);display:flex;flex-direction:column;justify-content:center;padding:0 8vw;
+  clip-path:inset(0 0 100% 0);transition:clip-path .7s cubic-bezier(.7,0,.2,1)}
+.overlay.open{clip-path:inset(0 0 0 0)}
+.overlay a{font-family:var(--serif);font-size:clamp(48px,9vw,110px);line-height:1.05;letter-spacing:-.04em;color:var(--muted);transition:color .3s}
+.overlay a:hover{color:var(--text)}
+.overlay .close{position:absolute;top:20px;right:24px}
+
+/* ---------- hero ---------- */
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:120px 24px 0}
+.hero-portrait{width:min(240px,55vw);aspect-ratio:1;border-radius:12px;object-fit:cover;margin-bottom:28px}
+.hero p{max-width:440px;margin:18px auto 0;font-size:15px;color:#d6d6d6}
+.strip{width:100%;margin-top:70px;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent)}
+.strip-track{display:flex;gap:12px;width:max-content;animation:marquee 40s linear infinite}
+.strip img{width:300px;height:200px;object-fit:cover;border-radius:8px;filter:saturate(.8)}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+/* ---------- about ---------- */
+.about{padding-block:140px 80px}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px}
+.roles{list-style:none;color:var(--accent);align-self:start}
+.roles li{border-bottom:1px solid var(--line);padding:12px 0}
+.about-text h2{margin-bottom:28px}
+.about-text p{color:var(--muted);margin-bottom:18px;max-width:460px;font-size:15px}
+.expr{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:70px;max-width:560px}
+.expr-card{border:1px solid var(--line);border-radius:12px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;background:var(--surface);overflow:hidden}
+.badge{width:70px;height:70px;border-radius:50%;object-fit:cover}
+.expr-card h4{font-weight:400;font-size:22px;line-height:1.2;margin:30px 0 18px}
+.tags{overflow:hidden}
+.tags-track{display:flex;gap:24px;width:max-content;animation:marquee 18s linear infinite;font-size:14px}
+.expr-img{border-radius:12px;width:100%;height:100%;object-fit:cover;aspect-ratio:323/392}
+
+/* ---------- projects ---------- */
+.projects{padding-block:80px 120px}
+.projects h2{margin-bottom:60px}
+.proj-grid{display:grid;grid-template-columns:repeat(12,1fr);row-gap:60px}
+.proj{grid-column:span 4}
+.proj:nth-child(1){grid-column:1/5}
+.proj:nth-child(2){grid-column:9/13}
+.proj:nth-child(3){grid-column:5/9;margin-top:-80px}
+.proj:nth-child(4){grid-column:1/5}
+.proj:nth-child(5){grid-column:9/13;margin-top:40px}
+.proj .img{overflow:hidden;border-radius:4px}
+.proj img{width:100%;aspect-ratio:302/522;object-fit:cover;transition:transform 1.2s ease}
+.proj:hover img{transform:scale(1.05)}
+.proj h3{font-size:24px;margin-top:18px;letter-spacing:-.02em}
+.proj span{color:var(--muted);font-size:13px}
+
+/* ---------- services ---------- */
+.services{position:relative;padding:60px 0 120px;overflow:hidden}
+.giant{font-family:var(--serif);font-size:clamp(70px,13vw,180px);letter-spacing:-.04em;color:#1c1c1c;white-space:nowrap;line-height:1;will-change:transform}
+.giant.r{text-align:right}
+.svc-list{display:flex;flex-direction:column;gap:20px;max-width:420px;margin:60px auto}
+.svc{border:1px solid var(--line);border-radius:12px;padding:36px;background:rgba(13,13,13,.85);backdrop-filter:blur(6px)}
+.svc svg{width:36px;height:36px;stroke:var(--accent);fill:none;stroke-width:1.4;margin-bottom:26px}
+.svc h3{margin-bottom:22px}
+.svc p{color:var(--muted);font-size:14px}
+
+/* ---------- recognition ---------- */
+.recog{padding-block:60px 140px}
+.recog-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:60px}
+.recog-grid p{color:var(--muted);margin-top:20px;max-width:360px;font-size:15px}
+.awards{width:100%;border-collapse:collapse;font-size:14px}
+.awards td{padding:16px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.awards td:nth-child(2){color:var(--muted);padding-left:16px}
+.awards td:last-child{color:var(--muted);text-align:right}
+.awards tr{transition:background .3s}
+.awards tr:hover td:first-child{color:var(--accent)}
+
+/* ---------- cta + footer ---------- */
+.cta{display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap;padding-bottom:70px}
+.btn{display:inline-block;background:#1a1a1a;border:1px solid #2a2a2a;padding:16px 26px;border-radius:6px;font-size:18px;transition:background .3s,color .3s}
+.btn:hover{background:var(--accent);color:#000}
+.foot{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;padding-bottom:60px}
+.foot ul{list-style:none}
+.foot li{margin-top:8px;font-size:14px}
+.foot li a:hover{color:var(--accent)}
+.foot .mono{color:var(--muted);font-size:11px}
+.banner{width:100%;height:clamp(140px,22vw,300px);object-fit:cover;object-position:center 40%}
+.copy{display:flex;justify-content:space-between;padding:20px 24px;font-size:13px;color:var(--muted)}
+
+/* ---------- responsive ---------- */
+@media (max-width:820px){
+  .about-grid,.recog-grid{grid-template-columns:1fr;gap:40px}
+  .expr{grid-template-columns:1fr}
+  .proj-grid{grid-template-columns:1fr 1fr;column-gap:16px}
+  .proj,.proj:nth-child(n){grid-column:auto;margin-top:0}
+  .proj:nth-child(even){margin-top:60px}
+  .foot{grid-template-columns:1fr 1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  .strip-track,.tags-track{animation:none}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= NAV ================= -->
+<header class="nav">
+  <a href="#top" class="logo">MUSERA</a>
+  <button class="menu-btn mono" id="openMenu" aria-label="Open menu">Open</button>
+</header>
+
+<nav class="overlay" id="menu" aria-hidden="true">
+  <button class="menu-btn mono close" id="closeMenu">Close</button>
+  <a href="#top">Home</a>
+  <a href="#about">About</a>
+  <a href="#projects">Projects</a>
+  <a href="#services">Services</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<!-- ================= HERO ================= -->
+<!-- EDIT: to change a picture, replace the file in the images/ folder (keep the same name) -->
+<section class="hero" id="top">
+  <img class="hero-portrait reveal" src="images/portrait.jpg" alt="Portrait of the artist">
+  <h1 class="reveal">The Musera</h1>
+  <p class="reveal">Independent artist creating thoughtful, expressive works that explore colour, texture, and the beauty of everyday life.</p>
+
+  <div class="strip">
+    <div class="strip-track" id="strip">
+      <img loading="lazy" src="images/strip-1.jpg" alt="">
+      <img loading="lazy" src="images/strip-2.jpg" alt="">
+      <img loading="lazy" src="images/strip-3.jpg" alt="">
+      <img loading="lazy" src="images/project-1.jpg" alt="">
+      <img loading="lazy" src="images/project-3.jpg" alt="">
+      <img loading="lazy" src="images/project-5.jpg" alt="">
+    </div>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="about wrap" id="about">
+  <div class="about-grid">
+    <div>
+      <ul class="roles mono reveal">
+        <li>Art Director</li>
+        <li>Visual Director</li>
+        <li>Dreamer</li>
+      </ul>
+      <div class="expr reveal">
+        <div class="expr-card">
+          <img loading="lazy" class="badge" src="images/badge.jpg" alt="Art maker badge">
+          <div>
+            <h4>Exploring different forms of expression</h4>
+            <div class="tags"><div class="tags-track" id="tags">
+              <span>Abstract painting</span><span>Sculpture</span><span>Art installations</span><span>Experimental art</span><span>Mixed media</span>
+            </div></div>
+          </div>
+        </div>
+        <img loading="lazy" class="expr-img" src="images/about.jpg" alt="Artwork">
+      </div>
+    </div>
+    <div class="about-text reveal">
+      <h2>Creating art that makes you feel alive</h2>
+      <p>I'm an independent artist exploring the relationship between colour, texture, and emotion. Through painting, mixed media, and experimental processes, I create work inspired by everyday moments, natural forms, and the stories hidden within familiar things.</p>
+      <p>My practice is driven by curiosity, a love for materials, and the belief that art invites us to see the world a little differently.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROJECTS ================= -->
+<!-- EDIT: each .proj is one project. Add or remove as needed. -->
+<section class="projects wrap" id="projects">
+  <h2 class="reveal">Projects</h2>
+  <div class="proj-grid">
+    <a class="proj reveal" href="#">
+      <div class="img"><img loading="lazy" src="images/project-1.jpg" alt="Earthbound"></div>
+      <h3>Earthbound</h3><span>2024</span>
+    </a>
+    <a class="proj reveal" href="#">
+      <div class="img"><img loading="lazy" src="images/project-2.jpg" alt="A Quiet Kind of Light"></div>
+      <h3>A Quiet Kind of Light</h3><span>2026</span>
+    </a>
+    <a class="proj reveal" href="#">
+      <div class="img"><img loading="lazy" src="images/project-3.jpg" alt="The Shape of Memory"></div>
+      <h3>The Shape of Memory</h3><span>2025</span>
+    </a>
+    <a class="proj reveal" href="#">
+      <div class="img"><img loading="lazy" src="images/project-4.jpg" alt="The Things We Leave Behind"></div>
+      <h3>The Things We Leave Behind</h3><span>2023</span>
+    </a>
+    <a class="proj reveal" href="#">
+      <div class="img"><img loading="lazy" src="images/project-5.jpg" alt="Stillness in Motion"></div>
+      <h3>Stillness in Motion</h3><span>2025</span>
+    </a>
+  </div>
+</section>
+
+<!-- ================= SERVICES ================= -->
+<section class="services" id="services">
+  <div class="giant" data-speed="-0.25">SERVICES SERVICES</div>
+  <div class="wrap">
+    <div class="svc-list">
+      <div class="svc reveal">
+        <svg viewBox="0 0 24 24"><path d="M18.4 2.6a2 2 0 0 1 3 3L12 15l-3-3z"/><path d="M9 12c-2 0-4 1.5-4 4 0 1.5-1 2.5-3 3 4 2 9 1 10-3z"/></svg>
+        <h3>Painting &amp; mixed media</h3>
+        <p>Exploring colour, texture, and composition through expressive paintings and layered materials.</p>
+      </div>
+      <div class="svc reveal">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>
+        <h3>Art direction &amp; curation</h3>
+        <p>Developing cohesive visual narratives and thoughtfully curated collections that connect ideas, materials, and emotions.</p>
+      </div>
+      <div class="svc reveal">
+        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M8 20l4-4 4 4M8 12v-2M12 12V8M16 12v-3"/></svg>
+        <h3>Exhibition &amp; installation</h3>
+        <p>Creating immersive artistic experiences that bring individual works together through space, scale, and storytelling.</p>
+      </div>
+      <div class="svc reveal">
+        <svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6L4.5 18.5A2 2 0 0 0 6.2 21.5h11.6a2 2 0 0 0 1.7-3L14 9V3"/><path d="M7 15h10"/></svg>
+        <h3>Creative experimentation</h3>
+        <p>Pushing material boundaries through unconventional techniques, found objects, and an ongoing process of discovery.</p>
+      </div>
+    </div>
+  </div>
+  <div class="giant r" data-speed="0.25">EXPERTISE EXPERTISE</div>
+</section>
+
+<!-- ================= RECOGNITION ================= -->
+<section class="recog wrap">
+  <div class="recog-grid">
+    <div class="reveal">
+      <h2>Recognition along the way</h2>
+      <p>A selection of awards, honours, and opportunities that reflect my creative journey.</p>
+    </div>
+    <table class="awards reveal">
+      <tr><td>Emerging Artist Award</td><td>Contemporary Arts Collective</td><td>2026</td></tr>
+      <tr><td>Best Mixed Media Work</td><td>International Art Showcase</td><td>2025</td></tr>
+      <tr><td>Contemporary Art Prize</td><td>New Perspectives Gallery</td><td>2024</td></tr>
+      <tr><td>Artist Residency Fellowship</td><td>The Creative Foundation</td><td>2024</td></tr>
+      <tr><td>Young Artist Recognition</td><td>Art &amp; Culture Awards</td><td>2023</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ================= CTA + FOOTER ================= -->
+<footer id="contact">
+  <div class="wrap">
+    <div class="cta reveal">
+      <h3>Have a project in mind?<br>Let's collaborate</h3>
+      <!-- EDIT: put your email address here -->
+      <a class="btn" href="mailto:hello@example.com">Schedule a call</a>
+    </div>
+    <div class="foot">
+      <div>
+        <p class="mono">Links</p>
+        <ul>
+          <li><a href="#top">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="mono">Socials</p>
+        <!-- EDIT: your social profile links -->
+        <ul>
+          <li><a href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://linkedin.com/" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://facebook.com/" target="_blank" rel="noopener">Facebook</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <img loading="lazy" class="banner" src="images/banner.jpg" alt="">
+  <div class="copy"><span>©Musera</span><span id="year"></span></div>
+</footer>
+
+<script>
+// menu
+const menu=document.getElementById('menu');
+document.getElementById('openMenu').onclick=()=>{menu.classList.add('open');menu.setAttribute('aria-hidden','false')};
+const closeMenu=()=>{menu.classList.remove('open');menu.setAttribute('aria-hidden','true')};
+document.getElementById('closeMenu').onclick=closeMenu;
+menu.querySelectorAll('a').forEach(a=>a.onclick=closeMenu);
+
+// duplicate marquee content for a seamless loop
+['strip','tags'].forEach(id=>{const t=document.getElementById(id);t.innerHTML+=t.innerHTML;});
+
+// reveal on scroll
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+// giant words slide sideways as you scroll
+const giants=document.querySelectorAll('.giant');
+const sec=document.getElementById('services');
+function slide(){const r=sec.getBoundingClientRect();const p=(innerHeight-r.top);
+  giants.forEach(g=>g.style.transform='translateX('+(p*parseFloat(g.dataset.speed))+'px)');}
+addEventListener('scroll',slide,{passive:true});slide();
+
+document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>

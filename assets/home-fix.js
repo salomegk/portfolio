@@ -59,7 +59,7 @@
       "#sk-menu nav a{font-family:Gambarino,'Gambarino Placeholder',serif;font-size:clamp(52px,9vw,120px);line-height:1.02;letter-spacing:-.04em;" +
       "color:#808080;text-decoration:none;width:max-content;transition:color .25s}" +
       "#sk-menu nav a:hover{color:#fff}" +
-      "html.sk-lock,html.sk-lock body{overflow:hidden}";
+      "";
     document.head.appendChild(css);
     menu = document.createElement("div");
     menu.id = "sk-menu";
@@ -74,7 +74,6 @@
     if (!menu) buildMenu();
     menu.classList.toggle("open", open);
     menu.setAttribute("aria-hidden", String(!open));
-    document.documentElement.classList.toggle("sk-lock", open);
   }
   function closeMenu() { if (menu && menu.classList.contains("open")) setMenu(false); }
 
@@ -109,7 +108,7 @@
         history.replaceState(null, "", "#about");
         if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 20, behavior: "smooth" });
       }
-    }, 50);
+    }, 120);
   }, true);
 
   // Arriving from another page with #about

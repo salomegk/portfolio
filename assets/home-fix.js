@@ -102,14 +102,20 @@
     setTimeout(function () {
       if (t === "home") {
         history.replaceState(null, "", "./");
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        goTo(0);
       } else {
         var el = document.getElementById("about");
         history.replaceState(null, "", "#about");
-        if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 20, behavior: "smooth" });
+        if (el) goTo(el.getBoundingClientRect().top + window.scrollY - 20);
       }
     }, 120);
   }, true);
+
+  // Smooth scroll, with a jump as fallback if smooth scrolling is interrupted
+  function goTo(y) {
+    window.scrollTo({ top: y, behavior: "smooth" });
+    setTimeout(function () { if (Math.abs(window.scrollY - y) > 5) window.scrollTo(0, y); }, 1200);
+  }
 
   // Arriving from another page with #about
   function jumpToHash() {

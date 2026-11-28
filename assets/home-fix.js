@@ -38,16 +38,57 @@
     });
   }
 
-  // Close Framer's menu if the clicked link is inside it.
-  function closeMenu(a) {
-    var nav = a.closest('[data-framer-name*="Desktop"],[data-framer-name*="Tablet"],[data-framer-name*="Phone"],[data-framer-name*="Mobile"]');
-    if (!nav || /closed/i.test(nav.getAttribute("data-framer-name") || "")) return;
-    var icon = nav.querySelector('[data-framer-name="Icon"]');
-    if (!icon) return;
-    ["pointerdown", "pointerup", "click"].forEach(function (type) {
-      icon.dispatchEvent(new (type === "click" ? MouseEvent : PointerEvent)(type, { bubbles: true, cancelable: true, isPrimary: true }));
-    });
+  // Our own full-screen menu. Framer's menu script doesn't run on this saved copy,
+  // so the header's "Open" button opens this instead.
+  var HEADER = ".framer-k0dvb2-container";
+  var menu;
+  function buildMenu() {
+    var css = document.createElement("style");
+    css.textContent =
+      "#sk-menu{position:fixed;inset:0;z-index:2147483000;background:#030303;color:#fff;display:flex;flex-direction:column;" +
+      "clip-path:inset(0 0 100% 0);transition:clip-path .7s cubic-bezier(.7,0,.2,1);visibility:hidden}" +
+      "#sk-menu.open{clip-path:inset(0 0 0 0);visibility:visible}" +
+      "#sk-menu .bar{height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 20px}" +
+      "#sk-menu .lg{font-family:Gambarino,'Gambarino Placeholder',serif;font-size:30px;letter-spacing:-.03em}" +
+      "#sk-menu button{background:none;border:0;color:#fff;cursor:pointer;display:flex;align-items:center;gap:14px;min-height:44px;" +
+      "font:500 13px/1 'Geist Mono','Geist Mono Placeholder',monospace;letter-spacing:.04em;text-transform:uppercase}" +
+      "#sk-menu button i{position:relative;display:block;width:22px;height:22px}" +
+      "#sk-menu button i:before,#sk-menu button i:after{content:'';position:absolute;left:0;top:50%;width:22px;height:1.5px;background:#fff;transform:rotate(45deg)}" +
+      "#sk-menu button i:after{transform:rotate(-45deg)}" +
+      "#sk-menu nav{flex:1;display:flex;flex-direction:column;justify-content:center;padding:0 6vw}" +
+      "#sk-menu nav a{font-family:Gambarino,'Gambarino Placeholder',serif;font-size:clamp(52px,9vw,120px);line-height:1.02;letter-spacing:-.04em;" +
+      "color:#808080;text-decoration:none;width:max-content;transition:color .25s}" +
+      "#sk-menu nav a:hover{color:#fff}" +
+      "html.sk-lock,html.sk-lock body{overflow:hidden}";
+    document.head.appendChild(css);
+    menu = document.createElement("div");
+    menu.id = "sk-menu";
+    menu.setAttribute("aria-hidden", "true");
+    menu.innerHTML =
+      '<div class="bar"><span class="lg">MUSERA</span><button type="button" aria-label="Close menu">Close<i></i></button></div>' +
+      '<nav><a href="./">Home</a><a href="#about">About</a><a href="projects.html">Projects</a><a href="contact.html">Contact</a></nav>';
+    document.body.appendChild(menu);
+    menu.querySelector("button").addEventListener("click", function () { setMenu(false); });
   }
+  function setMenu(open) {
+    if (!menu) buildMenu();
+    menu.classList.toggle("open", open);
+    menu.setAttribute("aria-hidden", String(!open));
+    document.documentElement.classList.toggle("sk-lock", open);
+  }
+  function closeMenu() { if (menu && menu.classList.contains("open")) setMenu(false); }
+
+  // "Open" in the homepage header
+  document.addEventListener("click", function (e) {
+    var t = e.target;
+    if (!t.closest || !t.closest(HEADER) || t.closest("a")) return;
+    var trigger = t.closest('[data-framer-name="Variant 1"],[data-framer-name="Icon"]') || /^open$/i.test((t.textContent || "").trim());
+    if (!trigger) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    setMenu(true);
+  }, true);
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeMenu(); });
 
   // Handle Home / About / Projects / Contact ourselves, before Framer's router sees the click.
   document.addEventListener("click", function (e) {
@@ -58,7 +99,7 @@
     e.preventDefault();
     e.stopImmediatePropagation();
     if (t === "projects" || t === "contact" || t === "contacts") { window.location.href = ROUTES[t]; return; }
-    closeMenu(a);
+    closeMenu();
     setTimeout(function () {
       if (t === "home") {
         history.replaceState(null, "", "./");
@@ -82,5 +123,6 @@
   fix();
   document.addEventListener("DOMContentLoaded", fix);
   window.addEventListener("load", function () { fix(); setTimeout(jumpToHash, 300); });
+  document.querySelectorAll(HEADER + ' [data-framer-name="Variant 1"]').forEach(function (el) { el.style.cursor = "pointer"; });
   new MutationObserver(fix).observe(document.documentElement, { childList: true, subtree: true });
 })();

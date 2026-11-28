@@ -65,7 +65,7 @@
     menu.id = "sk-menu";
     menu.setAttribute("aria-hidden", "true");
     menu.innerHTML =
-      '<div class="bar"><span class="lg">MUSERA</span><button type="button" aria-label="Close menu">Close<i></i></button></div>' +
+      '<div class="bar"><span class="lg">SALOME</span><button type="button" aria-label="Close menu">Close<i></i></button></div>' +
       '<nav><a href="./">Home</a><a href="#about">About</a><a href="projects.html">Projects</a><a href="contact.html">Contact</a></nav>';
     document.body.appendChild(menu);
     menu.querySelector("button").addEventListener("click", function () { setMenu(false); });

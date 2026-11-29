@@ -56,7 +56,7 @@ body{position:relative}
 /* ---------- contact ---------- */
 .contact{display:grid;grid-template-columns:minmax(0,45%) minmax(0,55%);padding-top:68px;min-height:100vh}
 .studio{position:relative;overflow:hidden;padding:72px 24px 72px 92px;background:#0a0606}
-.studio::before{content:"";position:absolute;inset:0;background:url("../Musera%20-%20Framer%20Artist%20Template_files/bKefAbCiZ549F9TUPevzY61ugI.png") center/cover no-repeat;transform:rotate(90deg) scale(2.4);opacity:.85}
+.studio::before{content:"";position:absolute;inset:0;background:url("framer/bKefAbCiZ549F9TUPevzY61ugI.png") center/cover no-repeat;transform:rotate(90deg) scale(2.4);opacity:.85}
 .studio::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,3,3,0) 0%,rgba(3,3,3,.45) 45%,rgba(3,3,3,.8) 100%)}
 .studio>*{position:relative;z-index:1}
 .studio h4{font-weight:400;font-size:20px;margin-bottom:14px}

@@ -30,12 +30,12 @@
 
 <main>
   <section class="contact">
-    <!-- EDIT: studio location and hours -->
+    <!-- EDIT: location and availability -->
     <aside class="studio">
-      <h4>STUDIO</h4>
-      <p>London, United Kingdom<br>47 Clerkenwell Road<br>London EC1M 5RS</p>
-      <h4>Hours</h4>
-      <p>Monday–Friday<br>09:00–18:00 GMT</p>
+      <h4>LOCATION</h4>
+      <p>Arusha, Tanzania<br>Working with teams worldwide.</p>
+      <h4>AVAILABILITY</h4>
+      <p>Available for select projects.<br>Open to long-term partnerships and larger product engagements.</p>
     </aside>
 
     <div class="form-side">
@@ -48,41 +48,28 @@
           <input id="name" name="Name" type="text" placeholder="Jane Smith" autocomplete="name" required>
         </div>
         <div class="field">
-          <label for="email">Email</label>
-          <input id="email" name="Email" type="email" placeholder="jane@framer.com" autocomplete="email" required>
+          <label for="email">Work email</label>
+          <input id="email" name="Email" type="email" placeholder="jane@company.com" autocomplete="email" required>
         </div>
         <div class="field">
-          <label for="company">Company</label>
-          <input id="company" name="Company" type="text" placeholder="Acme Inc" autocomplete="organization">
-        </div>
-        <div class="row2">
-          <div class="field">
-            <label for="type">Project type</label>
-            <select id="type" name="Project type">
-              <option value="">Select…</option>
-              <option>Brand identity</option>
-              <option>Website &amp; digital</option>
-              <option>Creative direction</option>
-              <option>Campaign</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="budget">Select your budget</label>
-            <select id="budget" name="Budget">
-              <option value="">Select…</option>
-              <option>$1,500–$3,000</option>
-              <option>$3,000–$5,000</option>
-              <option>$5,000–$10,000</option>
-              <option>$10,000+</option>
-            </select>
-          </div>
+          <label for="type">What do you need help with?</label>
+          <select id="type" name="Project type">
+            <option value="">Select…</option>
+            <option>AI product design</option>
+            <option>SaaS product design</option>
+            <option>UX strategy &amp; research</option>
+            <option>Web app / dashboard design</option>
+            <option>Framer website design</option>
+            <option>Ongoing design partnership</option>
+            <option>Something else</option>
+          </select>
         </div>
         <div class="field">
-          <label for="about">Tell us about the project</label>
-          <textarea id="about" name="About project" placeholder="What are you building, and how can we help?"></textarea>
+          <label for="about">Tell me about your project</label>
+          <textarea id="about" name="Project description" placeholder="What are you building? What challenges are you trying to solve, and where do you need help?"></textarea>
         </div>
         <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <button class="submit" type="submit">Submit</button>
+        <button class="submit" type="submit">Send inquiry</button>
         <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
       </form>
     </div>
@@ -160,7 +147,7 @@ var FORM_EMAIL = "";
       } else { throw new Error(res.message || 'Send failed'); }
     }).catch(function () {
       msg.textContent = 'Sorry, the message could not be sent. Please try again or use Schedule a call.';
-    }).finally(function () { btn.disabled = false; btn.textContent = 'Submit'; });
+    }).finally(function () { btn.disabled = false; btn.textContent = 'Send inquiry'; });
   });
 })();
 </script>

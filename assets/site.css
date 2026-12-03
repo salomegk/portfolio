@@ -51,6 +51,11 @@ body{position:relative}
 .card:hover img{transform:scale(1.05)}
 .card h3{font-size:28px;letter-spacing:-.03em;margin-top:20px}
 .card span{display:block;color:var(--muted);font-size:14px;margin-top:6px}
+.card .ph{aspect-ratio:3/2;display:grid;place-items:center;background:radial-gradient(120% 90% at 20% 10%,#2a2440 0%,#141218 55%,#0d0d0d 100%)}
+.card .ph span{margin:0;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.45)}
+.card .view{display:inline-flex;align-items:center;gap:8px;margin-top:18px;padding:11px 18px;background:var(--btn);color:#fff;font-size:15px;line-height:1;transition:background .3s,color .3s}
+.card .view svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6}
+.card .view:hover,.card .view:focus-visible{background:#fff;color:#030303}
 
 /* ---------- contact ---------- */
 .contact{display:grid;grid-template-columns:minmax(0,45%) minmax(0,55%);padding-top:68px;min-height:100vh}
@@ -91,6 +96,9 @@ form{display:grid;gap:44px}
 .plus::after{transform:translate(-50%,-50%) rotate(90deg)}
 .faq details[open] .plus::after{transform:translate(-50%,-50%) rotate(0)}
 .faq .answer{padding:0 60px 30px 28px;color:var(--muted);font-size:17px;max-width:760px}
+
+/* keep the footer banner from widening the page */
+body>footer{overflow:hidden;overflow:clip}
 
 /* ---------- reveal ---------- */
 .rv{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s ease}

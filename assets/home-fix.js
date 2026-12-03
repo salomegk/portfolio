@@ -74,6 +74,7 @@
     if (!menu) buildMenu();
     menu.classList.toggle("open", open);
     menu.setAttribute("aria-hidden", String(!open));
+    if (window.lenis) { if (open) window.lenis.stop(); else window.lenis.start(); }
   }
   function closeMenu() { if (menu && menu.classList.contains("open")) setMenu(false); }
 
@@ -113,15 +114,18 @@
 
   // Smooth scroll, with a jump as fallback if smooth scrolling is interrupted
   function goTo(y) {
-    window.scrollTo({ top: y, behavior: "smooth" });
-    setTimeout(function () { if (Math.abs(window.scrollY - y) > 5) window.scrollTo(0, y); }, 1200);
+    if (window.lenis) { window.lenis.scrollTo(y, { duration: 1.2 }); }
+    else { window.scrollTo({ top: y, behavior: "smooth" }); }
+    setTimeout(function () { if (Math.abs(window.scrollY - y) > 5) window.scrollTo(0, y); }, 1800);
   }
 
   // Arriving from another page with #about
   function jumpToHash() {
     if (location.hash === "#about") {
       var el = document.getElementById("about");
-      if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 20 });
+      if (!el) return;
+      var y = el.getBoundingClientRect().top + window.scrollY - 20;
+      if (window.lenis) window.lenis.scrollTo(y, { immediate: true }); else window.scrollTo({ top: y });
     }
   }
 

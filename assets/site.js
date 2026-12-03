@@ -7,6 +7,7 @@
     document.body.classList.toggle('menu-open', open);
     btn.setAttribute('aria-expanded', open);
     label.textContent = open ? 'Close' : 'Open';
+    if (window.lenis) { if (open) window.lenis.stop(); else window.lenis.start(); }
   }
   btn.addEventListener('click', function () {
     setMenu(!document.body.classList.contains('menu-open'));

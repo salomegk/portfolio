@@ -39,6 +39,11 @@ body{position:relative}
 .menu a:hover,.menu a[aria-current]{color:var(--text)}
 .menu-open{overflow:hidden}
 
+/* header, menu and case-study tab bar sit above images (z 101), so they carry their own noise */
+.top{z-index:104}
+.menu{z-index:103}
+.top::after,.menu::after{content:"";position:absolute;inset:0;background:url("https://framerusercontent.com/images/6mcf62RlDfRfU61Yg5vb2pefpi4.png?width=256&height=256") repeat left top/128px auto;opacity:.15;pointer-events:none}
+
 /* ---------- page heading ---------- */
 .page-head{padding:150px 24px 60px;max-width:1240px;margin:0 auto}
 .page-head h1{font-size:clamp(64px,9vw,110px)}

@@ -10,7 +10,7 @@
   --accent:#ffc71f;
   --btn:#202020;
   --serif:"Gambarino","Times New Roman",serif;
-  --sans:"Inter",system-ui,sans-serif;
+  --sans:"Inter Display","Inter Display Placeholder","Inter",system-ui,sans-serif;
   --mono:"Geist Mono",ui-monospace,monospace;
 }
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
@@ -47,7 +47,7 @@ body{position:relative}
 /* ---------- page heading ---------- */
 .page-head{padding:150px 24px 60px;max-width:1240px;margin:0 auto}
 .page-head h1{font-size:clamp(64px,9vw,110px)}
-.page-head p{color:var(--muted);max-width:520px;margin-top:20px;font-size:17px}
+.page-head p{color:var(--muted);max-width:520px;margin-top:20px;font-size:16px}
 
 /* ---------- projects grid ---------- */
 .grid{max-width:1240px;margin:0 auto;padding:0 24px 140px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:64px 28px}
@@ -67,10 +67,10 @@ body{position:relative}
 .studio{position:relative;overflow:hidden;padding:72px 24px 72px 92px;background:var(--panel)}
 .studio>*{position:relative;z-index:1}
 .studio h4{font-weight:400;font-size:20px;margin-bottom:14px}
-.studio p{font-size:18px;line-height:1.45;margin-bottom:46px}
+.studio p{font-size:16px;line-height:1.45;margin-bottom:46px}
 .form-side{padding:72px 48px 70px 70px}
 .form-side h1{font-size:clamp(64px,8vw,104px)}
-.form-side .intro{color:var(--muted);font-size:17px;max-width:540px;margin:24px 0 70px}
+.form-side .intro{color:var(--muted);font-size:16px;max-width:540px;margin:24px 0 70px}
 form{display:grid;gap:44px}
 .field label{display:block;font-size:18px;margin-bottom:12px}
 .field input,.field select,.field textarea{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);padding:10px 12px 18px;font-size:18px;color:var(--text);outline:none;border-radius:0;transition:border-color .2s}
@@ -100,7 +100,7 @@ form{display:grid;gap:44px}
 .plus::before,.plus::after{content:"";position:absolute;left:50%;top:50%;width:18px;height:2px;background:var(--accent);transform:translate(-50%,-50%);transition:transform .35s ease}
 .plus::after{transform:translate(-50%,-50%) rotate(90deg)}
 .faq details[open] .plus::after{transform:translate(-50%,-50%) rotate(0)}
-.faq .answer{padding:0 60px 30px 28px;color:var(--muted);font-size:17px;max-width:760px}
+.faq .answer{padding:0 60px 30px 28px;color:var(--muted);font-size:16px;max-width:760px}
 
 /* keep the footer banner from widening the page */
 body>footer{overflow:hidden;overflow:clip}

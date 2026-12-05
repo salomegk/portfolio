@@ -51,7 +51,8 @@ body{position:relative}
 
 /* ---------- projects grid ---------- */
 .grid{max-width:1240px;margin:0 auto;padding:0 24px 140px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:64px 28px}
-.card .img{position:relative;z-index:101;overflow:hidden;border-radius:4px;background:#111}
+.card .img{display:block;position:relative;z-index:101;overflow:hidden;border-radius:4px;background:#111}
+a.img{cursor:pointer}
 .card img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
 .card:hover img{transform:scale(1.05)}
 .card h3{font-size:28px;letter-spacing:-.03em;margin-top:20px}

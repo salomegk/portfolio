@@ -129,6 +129,23 @@
     }
   }
 
+  // Project images open the same page as their View button
+  function linkImages() {
+    document.querySelectorAll("a.sk-view").forEach(function (a) {
+      var card = a.parentElement;
+      while (card && !card.querySelector("img")) card = card.parentElement;
+      if (!card) return;
+      var img = card.querySelector("img");
+      var box = img.closest('[class$="-container"]') || img.parentElement;
+      if (box.dataset.skLinked) return;
+      box.dataset.skLinked = "1";
+      box.style.cursor = "pointer";
+      box.addEventListener("click", function () { window.location.href = a.href; });
+    });
+  }
+
+  linkImages();
+  window.addEventListener("load", linkImages);
   fix();
   document.addEventListener("DOMContentLoaded", fix);
   window.addEventListener("load", function () { fix(); setTimeout(jumpToHash, 300); });

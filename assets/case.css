@@ -25,6 +25,10 @@
 .cs-text li:last-child{border-bottom:1px solid var(--line)}
 .cs-text li::before{content:"";position:absolute;left:2px;top:21px;width:8px;height:8px;border-radius:50%;background:var(--accent)}
 
+.cs-live{display:inline-flex;align-items:center;gap:8px;margin-top:10px;padding:12px 20px;background:#202020;color:#fff;font-size:15px;line-height:1;text-decoration:none;transition:background .3s,color .3s}
+.cs-live svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6}
+.cs-live:hover,.cs-live:focus-visible{background:#fff;color:#030303}
+
 /* ---------- right column ---------- */
 .cs-step .cs-text{display:none}            /* the text is shown in the left panel */
 html.js .cs-step{display:none}

@@ -56,7 +56,7 @@
       "#sk-menu button i:before,#sk-menu button i:after{content:'';position:absolute;left:0;top:50%;width:22px;height:1.5px;background:#fff;transform:rotate(45deg)}" +
       "#sk-menu button i:after{transform:rotate(-45deg)}" +
       "#sk-menu nav{flex:1;display:flex;flex-direction:column;justify-content:center;padding:0 6vw}" +
-      "#sk-menu nav a{font-family:Gambarino,'Gambarino Placeholder',serif;font-size:clamp(52px,9vw,120px);line-height:1.02;letter-spacing:-.04em;" +
+      "#sk-menu nav a{font-family:Gambarino,'Gambarino Placeholder',serif;font-size:clamp(52px,9vw,90px);line-height:1.02;letter-spacing:-.04em;" +
       "color:#808080;text-decoration:none;width:max-content;transition:color .25s}" +
       "#sk-menu nav a:hover{color:#fff}" +
       "";

@@ -35,7 +35,7 @@ body{position:relative}
 .menu{position:fixed;inset:68px 0 0 0;z-index:49;background:var(--bg);display:flex;flex-direction:column;justify-content:center;padding:0 6vw;
   clip-path:inset(0 0 100% 0);transition:clip-path .7s cubic-bezier(.7,0,.2,1)}
 .menu-open .menu{clip-path:inset(0 0 0 0)}
-.menu a{font-family:var(--serif);font-size:clamp(52px,9vw,120px);line-height:1.02;letter-spacing:-.04em;color:var(--muted);transition:color .25s;width:max-content}
+.menu a{font-family:var(--serif);font-size:clamp(52px,9vw,90px);line-height:1.02;letter-spacing:-.04em;color:var(--muted);transition:color .25s;width:max-content}
 .menu a:hover,.menu a[aria-current]{color:var(--text)}
 .menu-open{overflow:hidden}
 

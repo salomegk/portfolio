@@ -140,7 +140,10 @@
       if (box.dataset.skLinked) return;
       box.dataset.skLinked = "1";
       box.style.cursor = "pointer";
-      box.addEventListener("click", function () { window.location.href = a.href; });
+      box.addEventListener("click", function () {
+        if (a.target === "_blank") window.open(a.href, "_blank", "noopener");
+        else window.location.href = a.href;
+      });
     });
   }
 

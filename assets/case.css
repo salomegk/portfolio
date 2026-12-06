@@ -1,5 +1,6 @@
 /* Case study pages (e.g. /insytical/).
-   Tabs change only when clicked: each tab swaps the text (left) and the images (right).
+   Tabs change only when clicked and only swap the text on the left.
+   The right column always shows every image, stacked.
    Desktop: the left panel stays put while the images scroll.
    Phone: tabs and text sit at the top (not sticky), images follow. */
 
@@ -29,10 +30,9 @@
 .cs-live svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6}
 .cs-live:hover,.cs-live:focus-visible{background:#fff;color:#030303}
 
-/* ---------- right column ---------- */
+/* ---------- right column: every image, stacked, whatever tab is selected ---------- */
+.cs-steps{display:flex;flex-direction:column;gap:28px}
 .cs-step .cs-text{display:none}            /* the text is shown in the left panel */
-html.js .cs-step{display:none}
-html.js .cs-step.on{display:block;animation:cs-in .45s ease}
 .cs-media{display:flex;flex-direction:column;gap:28px}
 .cs-media img{display:block;width:100%;height:auto;border-radius:6px;position:relative;z-index:101}
 .cs-ph{position:relative;z-index:101;aspect-ratio:4/3;border-radius:6px;display:grid;place-items:center;
@@ -42,7 +42,7 @@ html.js .cs-step.on{display:block;animation:cs-in .45s ease}
 
 /* without JavaScript, show every section with its text */
 html:not(.js) .cs-panel .cs-tabs,html:not(.js) .cs-panel .cs-copy{display:none}
-html:not(.js) .cs-steps{display:flex;flex-direction:column;gap:64px}
+html:not(.js) .cs-steps{gap:64px}
 html:not(.js) .cs-step .cs-text{display:block;margin-bottom:28px}
 
 /* ---------- phones and small tablets ---------- */
@@ -53,6 +53,6 @@ html:not(.js) .cs-step .cs-text{display:block;margin-bottom:28px}
   .cs-tab{min-height:40px;padding:9px 15px;font-size:13px}
 }
 @media (prefers-reduced-motion:reduce){
-  .cs-copy .cs-text.on,html.js .cs-step.on{animation:none}
+  .cs-copy .cs-text.on{animation:none}
   .cs-tab{transition:none}
 }

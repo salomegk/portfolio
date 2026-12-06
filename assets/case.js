@@ -1,5 +1,5 @@
-// Case study tabs. Clicking a tab swaps the text in the left panel and the
-// images on the right. Scrolling never changes the tab.
+// Case study tabs. Clicking a tab swaps the text in the left panel only.
+// The images on the right are always all shown; scrolling never changes the tab.
 (function () {
   var root = document.querySelector(".cs");
   if (!root) return;
@@ -25,16 +25,7 @@
       tab.tabIndex = k === i ? 0 : -1;
     });
     panels.forEach(function (p, k) { p.classList.toggle("on", k === i); });
-    steps.forEach(function (s, k) { s.classList.toggle("on", k === i); });
-    if (window.lenis) window.lenis.resize();
-    if (!fromClick) return;
-    if (history.replaceState) history.replaceState(null, "", "#" + steps[i].id);
-    // If the reader has scrolled down, bring the new section's first image back into view
-    var top = root.getBoundingClientRect().top + window.scrollY - 20;
-    if (window.scrollY > top) {
-      if (window.lenis) window.lenis.scrollTo(top, { duration: 0.9 });
-      else window.scrollTo({ top: top, behavior: "smooth" });
-    }
+    if (fromClick && history.replaceState) history.replaceState(null, "", "#" + steps[i].id);
   }
 
   tabs.forEach(function (tab, i) {
